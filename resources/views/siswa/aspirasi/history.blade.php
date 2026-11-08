@@ -7,7 +7,8 @@
 
         <div class="card shadow-sm mt-3">
             <div class="card-body">
-                <table class="table table-hover">
+                <div class="table-responsive">
+                <table class="table table-hover align-middle">
                     <thead>
                         <tr>
                             <th>No</th>
@@ -46,6 +47,7 @@
                         @endforelse
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
 

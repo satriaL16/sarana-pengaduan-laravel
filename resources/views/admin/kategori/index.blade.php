@@ -4,7 +4,7 @@
 
 @section('admin')
 
-<div class="d-flex justify-content-between align-items-center mb-3">
+<div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
 
     <h3>Data Kategori</h3>
 
@@ -18,6 +18,7 @@
 
     <div class="card-body">
 
+        <div class="table-responsive">
         <table class="table table-bordered table-hover align-middle">
 
             <thead class="table-dark">
@@ -91,6 +92,7 @@
             </tbody>
 
         </table>
+        </div>
 
     </div>
 

@@ -61,7 +61,8 @@
             </form>
 
             {{-- Tabel Data --}}
-            <table class="table table-bordered table-hover">
+            <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle" style="min-width: 720px;">
                 <thead class="table-dark">
                     <tr>
                         <th>No</th>
@@ -81,7 +82,7 @@
                             <td>{{ $aspirasi->siswa?->user?->username ?? '-' }}</td>
                             <td>{{ $aspirasi->siswa?->nis ?? '-' }}</td>
                             <td>{{ $aspirasi->kategori->ket_kategori }}</td>
-                            <td>
+                            <td class="text-nowrap">
                                 <span class="badge bg-primary">{{ $aspirasi->aspirasi?->status ?? 'Menunggu' }}</span>
                             </td>
                             <td>
@@ -100,6 +101,7 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
 
         </div>
     </div>

@@ -15,7 +15,7 @@
 
         <div class="card shadow-sm">
             <div class="card-body">
-                <form action="{{ route('siswa.aspirasi.store') }}" method="POST">
+                <form action="{{ route('siswa.aspirasi.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
                     <div class="mb-3">
@@ -37,6 +37,15 @@
                         <label class="form-label">Lokasi</label>
                         <input type="text" name="lokasi" class="form-control" value="{{ old('lokasi') }}">
                         @error('lokasi')
+                            <div class="text-danger">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Foto Lokasi Kejadian (opsional)</label>
+                        <input type="file" name="foto" class="form-control" accept="image/jpeg,image/png,image/webp">
+                        <div class="form-text">Format JPG, PNG, atau WEBP; maksimal 2 MB.</div>
+                        @error('foto')
                             <div class="text-danger">{{ $message }}</div>
                         @enderror
                     </div>

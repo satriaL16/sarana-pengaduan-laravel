@@ -3,16 +3,17 @@
 @section('siswa')
 <div class="container mt-4">
 
-    <div class="d-flex justify-content-between mb-3">
+    <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
         <h2>Aspirasi Saya</h2>
-        <a href="{{ route('siswa.aspirasi.create') }}" class="btn btn-primary">
+        <a href="{{ route('siswa.aspirasi.create') }}" class="btn btn-primary align-self-start align-self-sm-auto">
             + Buat Aspirasi
         </a>
     </div>
 
     <div class="card shadow-sm">
         <div class="card-body">
-            <table class="table table-hover">
+            <div class="table-responsive">
+            <table class="table table-hover align-middle">
                 <thead>
                     <tr>
                         <th>No</th>
@@ -54,6 +55,7 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 </div>

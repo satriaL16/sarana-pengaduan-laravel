@@ -246,6 +246,69 @@
                 padding: 1.25rem 1rem 2.5rem;
             }
         }
+
+        @media (max-width: 575.98px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            .ap-shell,
+            .ap-main,
+            .ap-content-inner {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .ap-topbar {
+                padding: .65rem .75rem;
+                gap: .5rem;
+            }
+
+            .ap-topbar > div:first-child {
+                min-width: 0;
+                gap: .5rem !important;
+            }
+
+            .ap-topbar .admin-chip {
+                max-width: 45%;
+                padding-right: .55rem;
+            }
+
+            .ap-topbar .admin-chip span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .ap-content {
+                padding: 1rem .75rem 2rem;
+            }
+
+            .ap-content h4 {
+                font-size: 1.15rem;
+            }
+
+            .ap-content .card-body {
+                padding: .85rem;
+            }
+
+            .ap-content img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            .ap-content input,
+            .ap-content select,
+            .ap-content textarea {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .ap-content .table-responsive {
+                margin-right: -.25rem;
+                margin-left: -.25rem;
+            }
+        }
     </style>
 
     <div class="ap-shell">

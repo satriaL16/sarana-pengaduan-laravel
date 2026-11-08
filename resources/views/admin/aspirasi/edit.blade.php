@@ -27,6 +27,11 @@
                 <p><strong>Siswa:</strong> {{ $aspirasi->siswa?->nis ?? '-' }} ({{ $aspirasi->siswa?->kelas ?? '-' }})</p>
                 <p><strong>Kategori:</strong> {{ $aspirasi->kategori?->ket_kategori ?? '-' }}</p>
                 <p><strong>Lokasi:</strong> {{ $aspirasi->lokasi }}</p>
+                @if ($aspirasi->foto_path)
+                    <p><strong>Foto Lokasi Kejadian:</strong></p>
+                    <img src="{{ asset('storage/' . $aspirasi->foto_path) }}" alt="Foto lokasi kejadian"
+                        class="img-fluid rounded mb-3" style="max-width: 480px;">
+                @endif
                 <p><strong>Keterangan:</strong> {{ $aspirasi->ket }}</p>
                 <p><strong>Tanggal:</strong> {{ $aspirasi->created_at->format('d M Y, H:i') }}</p>
             </div>
@@ -65,7 +70,19 @@
 
             <hr>
 
-            <form action="{{ route('admin.aspirasi.update', $aspirasi->id) }}" method="POST">
+            @if ($aspirasi->aspirasi?->foto_proses_path)
+                <p><strong>Foto Bukti Proses:</strong></p>
+                <img src="{{ asset('storage/' . $aspirasi->aspirasi->foto_proses_path) }}" alt="Foto bukti proses"
+                    class="img-fluid rounded mb-3" style="max-width: 480px;">
+            @endif
+            @if ($aspirasi->aspirasi?->foto_selesai_path)
+                <p><strong>Foto Bukti Selesai:</strong></p>
+                <img src="{{ asset('storage/' . $aspirasi->aspirasi->foto_selesai_path) }}" alt="Foto bukti selesai"
+                    class="img-fluid rounded mb-3" style="max-width: 480px;">
+            @endif
+
+            <form action="{{ route('admin.aspirasi.update', $aspirasi->id) }}" method="POST"
+                enctype="multipart/form-data">
 
                 @csrf
                 @method('PUT')
@@ -81,6 +98,16 @@
                             {{ old('status', $aspirasi->aspirasi?->status) == 'Selesai' ? 'selected' : '' }}>Selesai
                         </option>
                     </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Foto Bukti (opsional)</label>
+                    <input type="file" name="foto_bukti" class="form-control"
+                        accept="image/jpeg,image/png,image/webp">
+                    <div class="form-text">Pilih status Proses atau Selesai untuk mengaitkan foto bukti. Format JPG, PNG, atau WEBP; maksimal 2 MB. Foto baru menggantikan foto pada status tersebut.</div>
+                    @error('foto_bukti')
+                        <div class="text-danger">{{ $message }}</div>
+                    @enderror
                 </div>
 
                 <div class="mb-3">

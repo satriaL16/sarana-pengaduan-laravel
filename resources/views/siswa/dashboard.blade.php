@@ -40,6 +40,7 @@
 
         <div class="mt-5">
             <h4>Aspirasi Terbaru</h4>
+            <div class="table-responsive">
             <table class="table table-striped">
                 <thead>
                     <tr>
@@ -77,6 +78,7 @@
                     @endforelse
                 </tbody>
             </table>
+            </div>
         </div>
 
     </div>

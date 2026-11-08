@@ -243,6 +243,76 @@
                 padding: 1.25rem 1rem 2.5rem;
             }
         }
+
+        @media (max-width: 575.98px) {
+            body {
+                overflow-x: hidden;
+            }
+
+            .sp-shell,
+            .sp-main,
+            .sp-content-inner {
+                width: 100%;
+                min-width: 0;
+            }
+
+            .sp-topbar {
+                padding: .65rem .75rem;
+                gap: .5rem;
+            }
+
+            .sp-topbar > div:first-child {
+                min-width: 0;
+                gap: .5rem !important;
+            }
+
+            .sp-topbar .student-chip {
+                max-width: 45%;
+                padding-right: .55rem;
+            }
+
+            .sp-topbar .student-chip span {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .sp-content {
+                padding: 1rem .75rem 2rem;
+            }
+
+            .sp-content h2 {
+                font-size: 1.4rem;
+            }
+
+            .sp-content .container {
+                width: 100%;
+                max-width: 100%;
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+            .sp-content .card-body {
+                padding: .85rem;
+            }
+
+            .sp-content img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            .sp-content input,
+            .sp-content select,
+            .sp-content textarea {
+                min-width: 0;
+                max-width: 100%;
+            }
+
+            .sp-content .table-responsive {
+                margin-right: -.25rem;
+                margin-left: -.25rem;
+            }
+        }
     </style>
 
     <div class="sp-shell">

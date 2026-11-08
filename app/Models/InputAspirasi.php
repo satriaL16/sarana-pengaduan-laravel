@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
-#[Fillable(['siswa_id', 'kategori_id', 'lokasi', 'ket'])]
+#[Fillable(['siswa_id', 'kategori_id', 'lokasi', 'ket', 'foto_path'])]
 class InputAspirasi extends Model
 {
     public function siswa(): BelongsTo

@@ -8,6 +8,8 @@ use App\Models\Kategori;
 use App\Models\Siswa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 
 class InputAspirasiController extends Controller
 {
@@ -41,6 +43,7 @@ class InputAspirasiController extends Controller
             'kategori_id' => 'required|exists:kategoris,id',
             'lokasi' => 'required|string|max:50',
             'ket' => 'required|string|max:255',
+            'foto' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ], [
             'kategori_id.required' => 'Kategori wajib dipilih.',
             'kategori_id.exists' => 'Kategori tidak ditemukan.',
@@ -54,11 +57,18 @@ class InputAspirasiController extends Controller
             return redirect()->back()->withErrors('Data siswa tidak ditemukan. Hubungi admin untuk melengkapi data siswa Anda.');
         }
 
+        $fotoPath = $request->file('foto')?->store('aspirasi', 'public');
+
+        if ($request->hasFile('foto') && $fotoPath === false) {
+            throw new RuntimeException('Foto lokasi gagal disimpan.');
+        }
+
         $laporan = InputAspirasi::create([
             'siswa_id' => $siswa->id,
             'kategori_id' => $validated['kategori_id'],
             'lokasi' => $validated['lokasi'],
             'ket' => $validated['ket'],
+            'foto_path' => $fotoPath,
         ]);
 
         // Otomatis buat baris tracking status di tabel aspirasis
@@ -129,9 +139,26 @@ class InputAspirasiController extends Controller
             'kategori_id' => 'required|exists:kategoris,id',
             'lokasi' => 'required|max:50',
             'ket' => 'required|max:255',
+            'foto' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
+        $fotoPath = $request->file('foto')?->store('aspirasi', 'public');
+
+        if ($request->hasFile('foto') && $fotoPath === false) {
+            throw new RuntimeException('Foto lokasi gagal disimpan.');
+        }
+
+        $fotoLama = $aspirasi->foto_path;
+
+        if ($fotoPath) {
+            $validated['foto_path'] = $fotoPath;
+        }
+
         $aspirasi->update($validated);
+
+        if ($fotoPath && $fotoLama) {
+            Storage::disk('public')->delete($fotoLama);
+        }
 
         // Sinkronkan kategori_id di tabel aspirasis juga, kalau kategori diganti
         if ($aspirasi->aspirasi) {
@@ -158,7 +185,16 @@ class InputAspirasiController extends Controller
             return redirect('/siswa/aspirasi')->with('error', 'Data tidak ditemukan.');
         }
 
+        $fotoPath = $aspirasi->foto_path;
+        $fotoProsesPath = $aspirasi->aspirasi?->foto_proses_path;
+        $fotoSelesaiPath = $aspirasi->aspirasi?->foto_selesai_path;
         $aspirasi->delete(); // aspirasi terkait ikut terhapus (cascadeOnDelete di migration)
+
+        foreach ([$fotoPath, $fotoProsesPath, $fotoSelesaiPath] as $path) {
+            if ($path) {
+                Storage::disk('public')->delete($path);
+            }
+        }
 
         return redirect('/siswa/aspirasi')
             ->with('success', 'Aspirasi berhasil dihapus.');
@@ -235,13 +271,27 @@ class InputAspirasiController extends Controller
         $validated = $request->validate([
             'status' => 'required|in:Menunggu,Proses,Selesai',
             'feedback' => 'nullable|string|max:500',
+            'foto_bukti' => 'nullable|prohibited_unless:status,Proses,Selesai|image|mimes:jpeg,png,jpg,webp|max:2048',
         ]);
 
         $laporan = InputAspirasi::findOrFail($id);
 
-        // Update kalau baris aspirasi sudah ada, atau buat baru kalau belum (jaga-jaga data lama)
         $aspirasiTracking = $laporan->aspirasi;
+        $fotoField = $validated['status'] === 'Proses' ? 'foto_proses_path' : 'foto_selesai_path';
+        $fotoLama = null;
 
+        if ($request->hasFile('foto_bukti')) {
+            $fotoPath = $request->file('foto_bukti')->store('aspirasi', 'public');
+
+            if ($fotoPath === false) {
+                throw new RuntimeException('Foto bukti gagal disimpan.');
+            }
+
+            $fotoLama = $aspirasiTracking?->{$fotoField};
+            $validated[$fotoField] = $fotoPath;
+        }
+
+        // Update kalau baris aspirasi sudah ada, atau buat baru kalau belum (jaga-jaga data lama)
         if ($aspirasiTracking) {
             $aspirasiTracking->update($validated);
         } else {
@@ -249,6 +299,10 @@ class InputAspirasiController extends Controller
                 'input_aspirasi_id' => $laporan->id,
                 'kategori_id' => $laporan->kategori_id,
             ]));
+        }
+
+        if ($fotoLama) {
+            Storage::disk('public')->delete($fotoLama);
         }
 
         return redirect()->route('admin.aspirasi.index')
